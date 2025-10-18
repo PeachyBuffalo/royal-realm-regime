@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Realm Quest - Idle RPG Adventure</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Header -->
+        <header class="game-header">
+            <h1>⚔️ Realm Quest</h1>
+            <div class="header-controls">
+                <div class="currency-display">
+                    <span class="currency-item">
+                        <span class="currency-icon">💰</span>
+                        <span id="gold-amount">0</span>
+                    </span>
+                    <span class="currency-item">
+                        <span class="currency-icon">💎</span>
+                        <span id="gem-amount">0</span>
+                    </span>
+                </div>
+                <div class="save-controls">
+                    <button class="btn btn-save" id="manual-save-btn" title="Save Game">💾 Save</button>
+                    <button class="btn btn-save" id="export-save-btn" title="Export Save File">📥 Export</button>
+                    <button class="btn btn-danger-small" id="delete-save-btn" title="Delete Save">🗑️ Delete</button>
+                </div>
+                <button class="btn btn-primary" id="shop-btn" title="Visit Shop">🛒 Shop</button>
+            </div>
+        </header>
+
+        <!-- Main Game Area -->
+        <div class="game-main">
+            <!-- Left Panel - Character & Combat -->
+            <div class="left-panel">
+                <!-- Character Info -->
+                <div class="character-panel card customizable-card" data-card-id="hero">
+                    <div class="card-header">
+                        <h2>Your Hero</h2>
+                        <div class="card-controls">
+                            <button class="card-btn minimize-btn" title="Minimize">−</button>
+                            <button class="card-btn close-btn" title="Hide">×</button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="character-portrait">
+                            <div class="hero-avatar">🛡️</div>
+                            <div class="level-badge">Lvl <span id="player-level">1</span></div>
+                        </div>
+                        <div class="character-stats">
+                        <div class="stat-bar">
+                            <div class="stat-label">HP</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill hp-bar" id="hp-bar"></div>
+                                <span class="progress-text" id="hp-text">100/100</span>
+                            </div>
+                        </div>
+                        <div class="stat-bar">
+                            <div class="stat-label">XP</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill xp-bar" id="xp-bar"></div>
+                                <span class="progress-text" id="xp-text">0/100</span>
+                            </div>
+                        </div>
+                        <div class="stat-bar">
+                            <div class="stat-label">⚡</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill rage-bar" id="rage-bar"></div>
+                                <span class="progress-text" id="rage-text">0/100</span>
+                            </div>
+                        </div>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <span class="stat-name">⚔️ Attack</span>
+                                <span class="stat-value" id="stat-attack">10</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-name">🛡️ Defense</span>
+                                <span class="stat-value" id="stat-defense">5</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-name">⚡ Speed</span>
+                                <span class="stat-value" id="stat-speed">5</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-name">🌀 Dodge</span>
+                                <span class="stat-value" id="stat-dodge">5%</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-name">💥 Crit</span>
+                                <span class="stat-value" id="stat-crit">10%</span>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                    <div class="resize-handle"></div>
+                </div>
+
+                <!-- Combat Area -->
+                <div class="combat-panel card customizable-card" data-card-id="combat">
+                    <div class="card-header">
+                        <h2>Battle Arena</h2>
+                        <div class="card-controls">
+                            <button class="card-btn minimize-btn" title="Minimize">−</button>
+                            <button class="card-btn close-btn" title="Hide">×</button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                    <div class="enemy-container" id="enemy-container">
+                        <div class="enemy-portrait">
+                            <div class="enemy-avatar" id="enemy-avatar">👹</div>
+                            <div class="enemy-name" id="enemy-name">Goblin</div>
+                        </div>
+                        <div class="enemy-hp-bar">
+                            <div class="progress-bar">
+                                <div class="progress-fill enemy-hp" id="enemy-hp-bar"></div>
+                                <span class="progress-text" id="enemy-hp-text">50/50</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="combat-log" id="combat-log">
+                        <div class="log-entry">⚔️ Battle begins!</div>
+                    </div>
+                    <div class="combat-actions-grid">
+                        <button class="btn btn-attack" id="normal-attack-btn">⚔️ Normal Attack</button>
+                        <button class="btn btn-heavy" id="heavy-attack-btn">💥 Heavy Attack</button>
+                        <button class="btn btn-quick" id="quick-attack-btn">⚡ Quick Strike</button>
+                        <button class="btn btn-block" id="block-btn">🛡️ Block</button>
+                    </div>
+                    <div class="combat-secondary-actions">
+                        <button class="btn btn-special" id="special-btn" disabled>⚡ Special (100)</button>
+                        <button class="btn btn-secondary" id="auto-combat-btn">▶️ Auto: OFF</button>
+                    </div>
+                    <div class="combat-utility-actions">
+                        <button class="btn btn-warning" id="flee-btn">🏃 Flee Battle</button>
+                        <button class="btn btn-success hidden" id="rest-btn">😴 Rest (Restore HP)</button>
+                    </div>
+                    <div class="enemy-action-preview" id="enemy-action-preview">
+                        <span class="preview-label">Enemy preparing:</span>
+                        <span class="preview-action" id="enemy-action-text">?</span>
+                    </div>
+                    <div class="arena-status" id="arena-status" style="display: none;">
+                        <div class="arena-progress">
+                            <h4 id="arena-name">Bronze Arena</h4>
+                            <div class="round-info">
+                                Round: <span id="current-round">0</span>/<span id="total-rounds">3</span>
+                            </div>
+                            <div class="arena-record">
+                                <span class="victories">✅ <span id="arena-wins">0</span></span>
+                                <span class="defeats">❌ <span id="arena-losses">0</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-arena" id="arena-btn">🏆 Enter Arena</button>
+                    </div>
+                    <div class="resize-handle"></div>
+                </div>
+                
+                <!-- Active Abilities Panel -->
+                <div class="abilities-panel card customizable-card" data-card-id="abilities">
+                    <div class="card-header">
+                        <h2>Active Abilities</h2>
+                        <div class="card-controls">
+                            <button class="card-btn minimize-btn" title="Minimize">−</button>
+                            <button class="card-btn close-btn" title="Hide">×</button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="abilities-list" id="abilities-list">
+                            <div class="ability-placeholder">Equip items with abilities to see them here</div>
+                        </div>
+                    </div>
+                    <div class="resize-handle"></div>
+                </div>
+            </div>
+
+            <!-- Middle Panel - Equipment -->
+            <div class="middle-panel">
+                <div class="equipment-panel card customizable-card" data-card-id="equipment">
+                    <div class="card-header">
+                        <h2>Equipment</h2>
+                        <div class="card-controls">
+                            <button class="card-btn minimize-btn" title="Minimize">−</button>
+                            <button class="card-btn close-btn" title="Hide">×</button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                    <div class="equipment-slots">
+                        <div class="equipment-slot" data-slot="Weapon">
+                            <div class="slot-icon">⚔️</div>
+                            <div class="slot-name">Weapon</div>
+                            <div class="equipped-item" id="equipped-Weapon">
+                                <div class="empty-slot">Empty</div>
+                            </div>
+                        </div>
+                        <div class="equipment-slot" data-slot="Head">
+                            <div class="slot-icon">🪖</div>
+                            <div class="slot-name">Head</div>
+                            <div class="equipped-item" id="equipped-Head">
+                                <div class="empty-slot">Empty</div>
+                            </div>
+                        </div>
+                        <div class="equipment-slot" data-slot="Chest">
+                            <div class="slot-icon">👔</div>
+                            <div class="slot-name">Chest</div>
+                            <div class="equipped-item" id="equipped-Chest">
+                                <div class="empty-slot">Empty</div>
+                            </div>
+                        </div>
+                        <div class="equipment-slot" data-slot="Legs">
+                            <div class="slot-icon">👖</div>
+                            <div class="slot-name">Legs</div>
+                            <div class="equipped-item" id="equipped-Legs">
+                                <div class="empty-slot">Empty</div>
+                            </div>
+                        </div>
+                        <div class="equipment-slot" data-slot="Amulet">
+                            <div class="slot-icon">📿</div>
+                            <div class="slot-name">Amulet</div>
+                            <div class="equipped-item" id="equipped-Amulet">
+                                <div class="empty-slot">Empty</div>
+                            </div>
+                        </div>
+                        <div class="equipment-slot" data-slot="Ring">
+                            <div class="slot-icon">💍</div>
+                            <div class="slot-name">Ring</div>
+                            <div class="equipped-item" id="equipped-Ring">
+                                <div class="empty-slot">Empty</div>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                    <div class="resize-handle"></div>
+                </div>
+                
+                <!-- Merchant Shop -->
+                <div class="merchant-panel card customizable-card" data-card-id="merchant">
+                    <div class="card-header">
+                        <h2>🛒 Traveling Merchant</h2>
+                        <div class="card-controls">
+                            <button class="card-btn minimize-btn" title="Minimize">−</button>
+                            <button class="card-btn close-btn" title="Hide">×</button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <p class="merchant-subtitle">"Rare goods and special deals! Stock rotates regularly."</p>
+                        <div class="merchant-inventory-grid" id="merchant-inventory-grid">
+                            <!-- Merchant items will be populated here -->
+                        </div>
+                    </div>
+                    <div class="resize-handle"></div>
+                </div>
+            </div>
+
+            <!-- Right Panel - Inventory -->
+            <div class="right-panel">
+                <div class="inventory-panel card customizable-card" data-card-id="inventory">
+                    <div class="card-header">
+                        <h2>Inventory <span class="player-level-indicator" id="inventory-player-level">Level 1</span></h2>
+                        <div class="card-controls">
+                            <button class="card-btn minimize-btn" title="Minimize">−</button>
+                            <button class="card-btn close-btn" title="Hide">×</button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                    <div class="inventory-tabs">
+                        <button class="tab-btn active" data-tab="equipment">Equipment</button>
+                        <button class="tab-btn" data-tab="materials">Materials</button>
+                    </div>
+                    <div class="inventory-content" id="inventory-equipment">
+                        <div class="inventory-grid" id="equipment-grid">
+                            <!-- Items will be populated here -->
+                        </div>
+                    </div>
+                        <div class="inventory-content hidden" id="inventory-materials">
+                            <div class="inventory-grid" id="materials-grid">
+                                <!-- Materials will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="resize-handle"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Item Details Modal -->
+    <div class="modal hidden" id="item-modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div class="item-details">
+                <h3 id="modal-item-name">Item Name</h3>
+                <div class="item-rarity" id="modal-item-rarity">common</div>
+                <p id="modal-item-description">Description</p>
+                <div class="item-stats" id="modal-item-stats"></div>
+                <div class="item-requirements" id="modal-item-requirements"></div>
+                <div class="modal-actions">
+                    <button class="btn btn-primary" id="equip-btn">Equip</button>
+                    <button class="btn btn-warning" id="unequip-btn">Unequip</button>
+                    <button class="btn btn-secondary" id="upgrade-btn">Upgrade</button>
+                    <button class="btn btn-danger" id="sell-btn">Sell</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Arena Selection Modal -->
+    <div class="modal hidden" id="arena-modal">
+        <div class="modal-content arena-modal-content">
+            <span class="modal-close" id="arena-modal-close">&times;</span>
+            <div class="arena-selection">
+                <h2>🏆 Battle Arena</h2>
+                <p class="arena-subtitle">Choose your tournament tier</p>
+                <div class="arena-tiers-grid" id="arena-tiers-grid">
+                    <!-- Arena tiers will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Spoils of War Modal -->
+    <div class="modal hidden" id="spoils-modal">
+        <div class="modal-content spoils-content">
+            <div class="spoils-header">
+                <h2 id="spoils-title">🎉 VICTORY!</h2>
+                <p id="spoils-subtitle">You conquered the Bronze Arena!</p>
+            </div>
+            <div class="spoils-body">
+                <h3>Spoils of War</h3>
+                <div class="spoils-rewards" id="spoils-rewards">
+                    <!-- Rewards will be shown here -->
+                </div>
+                <div class="arena-options">
+                    <h4>What's Next?</h4>
+                    <div class="arena-choice-buttons">
+                        <button class="btn btn-success" id="advance-tier-btn">⬆️ Advance to Next Tier</button>
+                        <button class="btn btn-primary" id="retry-tier-btn">🔄 Same Tier, New Opponents</button>
+                        <button class="btn btn-secondary" id="leave-arena-btn">🚪 Leave Arena</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auto-Combat Configuration Modal -->
+    <div class="modal hidden" id="autocombat-config-modal">
+        <div class="modal-content autocombat-config-content">
+            <span class="modal-close" id="autocombat-modal-close">&times;</span>
+            <div class="autocombat-header">
+                <h2>⚙️ Auto-Combat Settings</h2>
+                <p class="autocombat-subtitle">Configure your combat strategy</p>
+            </div>
+            <div class="autocombat-body">
+                <div class="action-config-grid">
+                    <div class="action-config-item">
+                        <div class="action-config-header">
+                            <span class="action-icon">⚔️</span>
+                            <span class="action-name">Normal Attack</span>
+                        </div>
+                        <div class="frequency-options">
+                            <label class="frequency-option">
+                                <input type="radio" name="normal-freq" value="never">
+                                <span>Never</span>
+                            </label>
+                            <label class="frequency-option">
+                                <input type="radio" name="normal-freq" value="rarely">
+                                <span>Rarely</span>
+                            </label>
+                            <label class="frequency-option">
+                                <input type="radio" name="normal-freq" value="occasionally" checked>
+                                <span>Occasionally</span>
+                            </label>
+                            <label class="frequency-option">
+                                <input type="radio" name="normal-freq" value="frequently">
+                                <span>Frequently</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="action-config-item">
+                        <div class="action-config-header">
+                            <span class="action-icon">💥</span>
+                            <span class="action-name">Heavy Attack</span>
+                        </div>
+                        <div class="frequency-options">
+                            <label class="frequency-option">
+                                <input type="radio" name="heavy-freq" value="never">
+                                <span>Never</span>
+                            </label>
+                            <label class="frequency-option">
+                                <input type="radio" name="heavy-freq" value="rarely">
+                                <span>Rarely</span>
+                            </label>
+                            <label class="frequency-option">
+                                <input type="radio" name="heavy-freq" value="occasionally" checked>
+                                <span>Occasionally</span>
+                            </label>
+                            <label class="frequency-option">
+                                <input type="radio" name="heavy-freq" value="frequently">
+                                <span>Frequently</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="action-config-item">
+                        <div class="action-config-header">
+                            <span class="action-icon">⚡</span>
+                            <span class="action-name">Quick Strike</span>
+                        </div>
+                        <div class="frequency-options">
+                            <label class="frequency-option">
+                                <input type="radio" name="quick-freq" value="never">
+                                <span>Never</span>
+                            </label>
+                            <label class="frequency-option">
+                                <input type="radio" name="quick-freq" value="rarely">
+                                <span>Rarely</span>
+                            </label>
+                            <label class="frequency-option">
+                                <input type="radio" name="quick-freq" value="occasionally" checked>
+                                <span>Occasionally</span>
+                            </label>
+                            <label class="frequency-option">
+                                <input type="radio" name="quick-freq" value="frequently">
+                                <span>Frequently</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="action-config-item">
+                        <div class="action-config-header">
+                            <span class="action-icon">🛡️</span>
+                            <span class="action-name">Block</span>
+                        </div>
+                        <div class="frequency-options">
+                            <label class="frequency-option">
+                                <input type="radio" name="block-freq" value="never">
+                                <span>Never</span>
+                            </label>
+                            <label class="frequency-option">
+                                <input type="radio" name="block-freq" value="rarely">
+                                <span>Rarely</span>
+                            </label>
+                            <label class="frequency-option">
+                                <input type="radio" name="block-freq" value="occasionally" checked>
+                                <span>Occasionally</span>
+                            </label>
+                            <label class="frequency-option">
+                                <input type="radio" name="block-freq" value="frequently">
+                                <span>Frequently</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="autocombat-actions">
+                    <button class="btn btn-primary btn-large" id="confirm-autocombat-btn">Start Auto-Combat</button>
+                    <button class="btn btn-secondary" id="cancel-autocombat-btn">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Flee Confirmation Modal -->
+    <div class="modal hidden" id="flee-confirm-modal">
+        <div class="modal-content confirm-content">
+            <span class="modal-close" id="flee-modal-close">&times;</span>
+            <div class="confirm-header">
+                <h2>🏃 Flee from Battle?</h2>
+                <p class="confirm-subtitle">Escape has consequences!</p>
+            </div>
+            <div class="confirm-body">
+                <div class="confirm-info">
+                    <p id="flee-penalty-text">Fleeing will cost you:</p>
+                    <div class="penalty-display" id="flee-penalty-display">
+                        <span class="penalty-icon">💰</span>
+                        <span class="penalty-text">30% of your gold (X gold)</span>
+                    </div>
+                    <p class="help-text">Are you sure you want to flee?</p>
+                </div>
+                <div class="confirm-actions">
+                    <button class="btn btn-danger btn-large" id="confirm-flee-btn">Yes, Flee!</button>
+                    <button class="btn btn-secondary" id="cancel-flee-btn">Stay and Fight</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rest Confirmation Modal -->
+    <div class="modal hidden" id="rest-confirm-modal">
+        <div class="modal-content confirm-content">
+            <span class="modal-close" id="rest-modal-close">&times;</span>
+            <div class="confirm-header">
+                <h2>😴 Rest and Recover?</h2>
+                <p class="confirm-subtitle">Take a break to restore your health</p>
+            </div>
+            <div class="confirm-body">
+                <div class="confirm-info">
+                    <div class="rest-details">
+                        <div class="rest-detail-item">
+                            <span class="rest-icon">💰</span>
+                            <span>Cost: <strong id="rest-cost-display">60 gold</strong></span>
+                        </div>
+                        <div class="rest-detail-item">
+                            <span class="rest-icon">❤️</span>
+                            <span>Healing: <strong id="rest-heal-display">+50 HP</strong></span>
+                        </div>
+                        <div class="rest-detail-item">
+                            <span class="rest-icon">⏱️</span>
+                            <span>Cooldown: <strong>3 victories</strong></span>
+                        </div>
+                    </div>
+                    <p class="help-text">Proceed with rest?</p>
+                </div>
+                <div class="confirm-actions">
+                    <button class="btn btn-success btn-large" id="confirm-rest-btn">Yes, Rest!</button>
+                    <button class="btn btn-secondary" id="cancel-rest-btn">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Level Up Modal -->
+    <div class="modal hidden" id="levelup-modal">
+        <div class="modal-content levelup-content">
+            <div class="levelup-header">
+                <h2>🎊 LEVEL UP!</h2>
+                <p class="levelup-subtitle">You reached Level <span id="levelup-level">2</span></p>
+            </div>
+            <div class="levelup-body">
+                <div class="stat-points-display">
+                    <h3>Available Points: <span id="available-points">3</span></h3>
+                    <p class="help-text">Allocate your stat points to customize your build</p>
+                </div>
+                <div class="stat-allocation-grid">
+                    <div class="stat-allocation-item">
+                        <div class="stat-alloc-info">
+                            <span class="stat-alloc-icon">⚔️</span>
+                            <div class="stat-alloc-details">
+                                <div class="stat-alloc-name">Attack</div>
+                                <div class="stat-alloc-value">Current: <span id="alloc-attack">10</span></div>
+                            </div>
+                        </div>
+                        <div class="stat-alloc-controls">
+                            <button class="btn-alloc" data-stat="attack" data-action="decrease">−</button>
+                            <span class="allocated-amount" id="allocated-attack">0</span>
+                            <button class="btn-alloc" data-stat="attack" data-action="increase">+</button>
+                        </div>
+                    </div>
+                    <div class="stat-allocation-item">
+                        <div class="stat-alloc-info">
+                            <span class="stat-alloc-icon">🛡️</span>
+                            <div class="stat-alloc-details">
+                                <div class="stat-alloc-name">Defense</div>
+                                <div class="stat-alloc-value">Current: <span id="alloc-defense">5</span></div>
+                            </div>
+                        </div>
+                        <div class="stat-alloc-controls">
+                            <button class="btn-alloc" data-stat="defense" data-action="decrease">−</button>
+                            <span class="allocated-amount" id="allocated-defense">0</span>
+                            <button class="btn-alloc" data-stat="defense" data-action="increase">+</button>
+                        </div>
+                    </div>
+                    <div class="stat-allocation-item">
+                        <div class="stat-alloc-info">
+                            <span class="stat-alloc-icon">❤️</span>
+                            <div class="stat-alloc-details">
+                                <div class="stat-alloc-name">Max HP</div>
+                                <div class="stat-alloc-value">Current: <span id="alloc-maxhp">100</span></div>
+                            </div>
+                        </div>
+                        <div class="stat-alloc-controls">
+                            <button class="btn-alloc" data-stat="maxhp" data-action="decrease">−</button>
+                            <span class="allocated-amount" id="allocated-maxhp">0</span>
+                            <button class="btn-alloc" data-stat="maxhp" data-action="increase">+</button>
+                        </div>
+                    </div>
+                    <div class="stat-allocation-item">
+                        <div class="stat-alloc-info">
+                            <span class="stat-alloc-icon">💥</span>
+                            <div class="stat-alloc-details">
+                                <div class="stat-alloc-name">Crit Chance</div>
+                                <div class="stat-alloc-value">Current: <span id="alloc-crit">10</span>%</div>
+                            </div>
+                        </div>
+                        <div class="stat-alloc-controls">
+                            <button class="btn-alloc" data-stat="crit" data-action="decrease">−</button>
+                            <span class="allocated-amount" id="allocated-crit">0</span>
+                            <button class="btn-alloc" data-stat="crit" data-action="increase">+</button>
+                        </div>
+                    </div>
+                    <div class="stat-allocation-item">
+                        <div class="stat-alloc-info">
+                            <span class="stat-alloc-icon">🌀</span>
+                            <div class="stat-alloc-details">
+                                <div class="stat-alloc-name">Dodge</div>
+                                <div class="stat-alloc-value">Current: <span id="alloc-dodge">5</span>%</div>
+                            </div>
+                        </div>
+                        <div class="stat-alloc-controls">
+                            <button class="btn-alloc" data-stat="dodge" data-action="decrease">−</button>
+                            <span class="allocated-amount" id="allocated-dodge">0</span>
+                            <button class="btn-alloc" data-stat="dodge" data-action="increase">+</button>
+                        </div>
+                    </div>
+                    <div class="stat-allocation-item">
+                        <div class="stat-alloc-info">
+                            <span class="stat-alloc-icon">⚡</span>
+                            <div class="stat-alloc-details">
+                                <div class="stat-alloc-name">Speed</div>
+                                <div class="stat-alloc-value">Current: <span id="alloc-speed">5</span></div>
+                            </div>
+                        </div>
+                        <div class="stat-alloc-controls">
+                            <button class="btn-alloc" data-stat="speed" data-action="decrease">−</button>
+                            <span class="allocated-amount" id="allocated-speed">0</span>
+                            <button class="btn-alloc" data-stat="speed" data-action="increase">+</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="levelup-actions">
+                    <button class="btn btn-primary btn-large" id="confirm-levelup-btn">Confirm & Continue</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
+

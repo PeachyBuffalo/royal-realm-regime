@@ -1,0 +1,687 @@
+{
+    "Gem": {
+        "type": "ItemDefinition",
+        "rarity": "common",
+        "abilities": [],
+        "tags": ["currency"],
+        "statModifiers": [],
+        "equipSlots": [],
+        "isStackable": true,
+        "amount": 1,
+        "upgrades": [],
+        "retainOnUpgrade": false,
+        "requiredLevel": 1,
+        "sellPrice": 1,
+        "name": "Gem",
+        "description": "The premium currency of the realm.",
+        "id": "Gem"
+    },
+    "Gold": {
+        "type": "ItemDefinition",
+        "rarity": "common",
+        "abilities": [],
+        "tags": ["currency"],
+        "statModifiers": [],
+        "equipSlots": [],
+        "isStackable": true,
+        "amount": 1,
+        "upgrades": [],
+        "retainOnUpgrade": false,
+        "requiredLevel": 1,
+        "sellPrice": 1,
+        "name": "Gold",
+        "description": "The currency of the realm.",
+        "id": "Gold"
+    },
+    "Wood": {
+        "type": "ItemDefinition",
+        "rarity": "common",
+        "abilities": [],
+        "tags": ["material"],
+        "statModifiers": [],
+        "equipSlots": [],
+        "isStackable": true,
+        "amount": 1,
+        "upgrades": [],
+        "retainOnUpgrade": false,
+        "requiredLevel": 1,
+        "sellPrice": 2,
+        "name": "Wood",
+        "description": "Basic crafting material.",
+        "id": "Wood"
+    },
+    "Stone": {
+        "type": "ItemDefinition",
+        "rarity": "common",
+        "abilities": [],
+        "tags": ["material"],
+        "statModifiers": [],
+        "equipSlots": [],
+        "isStackable": true,
+        "amount": 1,
+        "upgrades": [],
+        "retainOnUpgrade": false,
+        "requiredLevel": 1,
+        "sellPrice": 3,
+        "name": "Stone",
+        "description": "Sturdy crafting material.",
+        "id": "Stone"
+    },
+    "Ore": {
+        "type": "ItemDefinition",
+        "rarity": "common",
+        "abilities": [],
+        "tags": ["material"],
+        "statModifiers": [],
+        "equipSlots": [],
+        "isStackable": true,
+        "amount": 1,
+        "upgrades": [],
+        "retainOnUpgrade": false,
+        "requiredLevel": 1,
+        "sellPrice": 5,
+        "name": "Ore",
+        "description": "Metal ore for crafting weapons and armor.",
+        "id": "Ore"
+    },
+    "RustyDagger": {
+        "type": "ItemDefinition",
+        "rarity": "common",
+        "abilities": [],
+        "tags": ["equipment"],
+        "statModifiers": [
+            {
+                "type": "StatModifier",
+                "stat": "Attack",
+                "value": 2,
+                "modifierType": "add"
+            }
+        ],
+        "equipSlots": ["Weapon"],
+        "isStackable": false,
+        "amount": 1,
+        "upgrades": [],
+        "retainOnUpgrade": false,
+        "requiredLevel": 1,
+        "sellPrice": 25,
+        "name": "Rusty Dagger",
+        "description": "A basic dagger for new adventurers. Light and quick, but not very powerful.",
+        "damage": {
+            "physical": 8
+        },
+        "id": "RustyDagger"
+    },
+    "TrainingSword": {
+        "type": "ItemDefinition",
+        "rarity": "common",
+        "abilities": [
+            {
+                "type": "Ability",
+                "id": "BasicRageHeal"
+            }
+        ],
+        "tags": ["equipment"],
+        "statModifiers": [
+            {
+                "type": "StatModifier",
+                "stat": "Attack",
+                "value": 3,
+                "modifierType": "add"
+            }
+        ],
+        "equipSlots": ["Weapon"],
+        "isStackable": false,
+        "amount": 1,
+        "upgrades": [],
+        "retainOnUpgrade": false,
+        "requiredLevel": 2,
+        "sellPrice": 40,
+        "name": "Training Sword",
+        "description": "A balanced sword that heals the wielder when using special attacks. Perfect for learning combat.",
+        "damage": {
+            "physical": 12
+        },
+        "id": "TrainingSword"
+    },
+    "ApprenticeStaff": {
+        "type": "ItemDefinition",
+        "rarity": "common",
+        "abilities": [
+            {
+                "type": "Ability",
+                "id": "RageBoost"
+            }
+        ],
+        "tags": ["equipment"],
+        "statModifiers": [
+            {
+                "type": "StatModifier",
+                "stat": "Attack",
+                "value": 2,
+                "modifierType": "add"
+            },
+            {
+                "type": "StatModifier",
+                "stat": "Speed",
+                "value": 1,
+                "modifierType": "add"
+            }
+        ],
+        "equipSlots": ["Weapon"],
+        "isStackable": false,
+        "amount": 1,
+        "upgrades": [],
+        "retainOnUpgrade": false,
+        "requiredLevel": 3,
+        "sellPrice": 55,
+        "name": "Apprentice Staff",
+        "description": "A magical staff that channels energy, building rage faster in combat.",
+        "damage": {
+            "physical": 10
+        },
+        "id": "ApprenticeStaff"
+    },
+    "IronSword": {
+        "type": "ItemDefinition",
+        "rarity": "uncommon",
+        "abilities": [
+            {
+                "type": "Ability",
+                "id": "CritHeal"
+            }
+        ],
+        "tags": ["equipment"],
+        "statModifiers": [
+            {
+                "type": "StatModifier",
+                "stat": "Attack",
+                "value": 5,
+                "modifierType": "add"
+            }
+        ],
+        "equipSlots": ["Weapon"],
+        "isStackable": false,
+        "amount": 1,
+        "upgrades": [],
+        "retainOnUpgrade": false,
+        "requiredLevel": 4,
+        "sellPrice": 80,
+        "name": "Iron Sword",
+        "description": "A well-crafted iron blade that heals the wielder on critical hits. Reliable and effective.",
+        "damage": {
+            "physical": 18
+        },
+        "id": "IronSword"
+    },
+    "FlameBlade": {
+        "type": "ItemDefinition",
+        "rarity": "rare",
+        "abilities": [
+            {
+                "type": "Ability",
+                "id": "FireDamage"
+            }
+        ],
+        "tags": ["equipment"],
+        "statModifiers": [
+            {
+                "type": "StatModifier",
+                "stat": "Attack",
+                "value": 6,
+                "modifierType": "add"
+            }
+        ],
+        "equipSlots": ["Weapon"],
+        "isStackable": false,
+        "amount": 1,
+        "upgrades": [],
+        "retainOnUpgrade": false,
+        "requiredLevel": 5,
+        "sellPrice": 120,
+        "name": "Flame Blade",
+        "description": "A mystical sword wreathed in eternal flames. Burns enemies with every strike.",
+        "damage": {
+            "physical": 22
+        },
+        "id": "FlameBlade"
+    },
+    "LeatherArmor": {
+        "type": "ItemDefinition",
+        "rarity": "common",
+        "abilities": [],
+        "tags": ["equipment"],
+        "statModifiers": [
+            {
+                "type": "StatModifier",
+                "stat": "Defense",
+                "value": 15,
+                "modifierType": "add"
+            }
+        ],
+        "equipSlots": ["Chest"],
+        "isStackable": false,
+        "amount": 1,
+        "upgrades": [],
+        "retainOnUpgrade": false,
+        "requiredLevel": 1,
+        "sellPrice": 30,
+        "name": "Leather Armor",
+        "description": "Basic protection made from treated animal hide. Light and flexible.",
+        "id": "LeatherArmor"
+    },
+    "Chainmail": {
+        "type": "ItemDefinition",
+        "rarity": "uncommon",
+        "abilities": [],
+        "tags": ["equipment"],
+        "statModifiers": [
+            {
+                "type": "StatModifier",
+                "stat": "Defense",
+                "value": 25,
+                "modifierType": "add"
+            },
+            {
+                "type": "StatModifier",
+                "stat": "Speed",
+                "value": -1,
+                "modifierType": "add"
+            }
+        ],
+        "equipSlots": ["Chest"],
+        "isStackable": false,
+        "amount": 1,
+        "upgrades": [],
+        "retainOnUpgrade": false,
+        "requiredLevel": 3,
+        "sellPrice": 60,
+        "name": "Chainmail",
+        "description": "Interlocked metal rings provide excellent protection, though slightly heavy.",
+        "id": "Chainmail"
+    },
+    "MageRobe": {
+        "type": "ItemDefinition",
+        "rarity": "uncommon",
+        "abilities": [
+            {
+                "type": "Ability",
+                "id": "RageBoost"
+            }
+        ],
+        "tags": ["equipment"],
+        "statModifiers": [
+            {
+                "type": "StatModifier",
+                "stat": "Defense",
+                "value": 12,
+                "modifierType": "add"
+            },
+            {
+                "type": "StatModifier",
+                "stat": "Speed",
+                "value": 2,
+                "modifierType": "add"
+            }
+        ],
+        "equipSlots": ["Chest"],
+        "isStackable": false,
+        "amount": 1,
+        "upgrades": [],
+        "retainOnUpgrade": false,
+        "requiredLevel": 4,
+        "sellPrice": 75,
+        "name": "Mage Robe",
+        "description": "Enchanted robes that enhance magical abilities and build rage faster.",
+        "id": "MageRobe"
+    },
+    "ProtectionAmulet": {
+        "type": "ItemDefinition",
+        "rarity": "common",
+        "abilities": [],
+        "tags": ["equipment"],
+        "statModifiers": [
+            {
+                "type": "StatModifier",
+                "stat": "Defense",
+                "value": 8,
+                "modifierType": "add"
+            }
+        ],
+        "equipSlots": ["Amulet"],
+        "isStackable": false,
+        "amount": 1,
+        "upgrades": [],
+        "retainOnUpgrade": false,
+        "requiredLevel": 2,
+        "sellPrice": 35,
+        "name": "Protection Amulet",
+        "description": "A simple amulet that provides basic magical protection.",
+        "id": "ProtectionAmulet"
+    },
+    "HealingCharm": {
+        "type": "ItemDefinition",
+        "rarity": "uncommon",
+        "abilities": [
+            {
+                "type": "Ability",
+                "id": "HealOnCrit"
+            }
+        ],
+        "tags": ["equipment"],
+        "statModifiers": [
+            {
+                "type": "StatModifier",
+                "stat": "MaxHp",
+                "value": 20,
+                "modifierType": "add"
+            }
+        ],
+        "equipSlots": ["Amulet"],
+        "isStackable": false,
+        "amount": 1,
+        "upgrades": [],
+        "retainOnUpgrade": false,
+        "requiredLevel": 3,
+        "sellPrice": 65,
+        "name": "Healing Charm",
+        "description": "A blessed amulet that heals the wearer on critical hits and increases maximum health.",
+        "id": "HealingCharm"
+    },
+    "PowerRing": {
+        "type": "ItemDefinition",
+        "rarity": "common",
+        "abilities": [],
+        "tags": ["equipment"],
+        "statModifiers": [
+            {
+                "type": "StatModifier",
+                "stat": "Attack",
+                "value": 3,
+                "modifierType": "add"
+            }
+        ],
+        "equipSlots": ["Ring"],
+        "isStackable": false,
+        "amount": 1,
+        "upgrades": [],
+        "retainOnUpgrade": false,
+        "requiredLevel": 2,
+        "sellPrice": 40,
+        "name": "Power Ring",
+        "description": "A simple ring that enhances the wearer's physical strength.",
+        "id": "PowerRing"
+    },
+    "SpeedBelt": {
+        "type": "ItemDefinition",
+        "rarity": "uncommon",
+        "abilities": [],
+        "tags": ["equipment"],
+        "statModifiers": [
+            {
+                "type": "StatModifier",
+                "stat": "Speed",
+                "value": 3,
+                "modifierType": "add"
+            }
+        ],
+        "equipSlots": ["Belt"],
+        "isStackable": false,
+        "amount": 1,
+        "upgrades": [],
+        "retainOnUpgrade": false,
+        "requiredLevel": 3,
+        "sellPrice": 50,
+        "name": "Speed Belt",
+        "description": "A lightweight belt that enhances the wearer's agility and movement speed.",
+        "id": "SpeedBelt"
+    },
+    "VampireBlade": {
+        "type": "ItemDefinition",
+        "rarity": "rare",
+        "abilities": [
+            {
+                "type": "Ability",
+                "id": "Lifesteal"
+            }
+        ],
+        "tags": ["equipment"],
+        "statModifiers": [
+            {
+                "type": "StatModifier",
+                "stat": "Attack",
+                "value": 8,
+                "modifierType": "add"
+            }
+        ],
+        "equipSlots": ["Weapon"],
+        "isStackable": false,
+        "amount": 1,
+        "upgrades": [],
+        "retainOnUpgrade": false,
+        "requiredLevel": 6,
+        "sellPrice": 150,
+        "name": "Vampire Blade",
+        "description": "A cursed sword that drains life from enemies with every strike. Dark and powerful.",
+        "damage": {
+            "physical": 28
+        },
+        "id": "VampireBlade"
+    },
+    "FrostHammer": {
+        "type": "ItemDefinition",
+        "rarity": "rare",
+        "abilities": [
+            {
+                "type": "Ability",
+                "id": "IceDamage"
+            }
+        ],
+        "tags": ["equipment"],
+        "statModifiers": [
+            {
+                "type": "StatModifier",
+                "stat": "Attack",
+                "value": 7,
+                "modifierType": "add"
+            }
+        ],
+        "equipSlots": ["Weapon"],
+        "isStackable": false,
+        "amount": 1,
+        "upgrades": [],
+        "retainOnUpgrade": false,
+        "requiredLevel": 7,
+        "sellPrice": 180,
+        "name": "Frost Hammer",
+        "description": "A massive hammer forged from ice crystals. Freezes enemies with each crushing blow.",
+        "damage": {
+            "physical": 32
+        },
+        "id": "FrostHammer"
+    },
+    "ThunderSpear": {
+        "type": "ItemDefinition",
+        "rarity": "rare",
+        "abilities": [
+            {
+                "type": "Ability",
+                "id": "LightningDamage"
+            }
+        ],
+        "tags": ["equipment"],
+        "statModifiers": [
+            {
+                "type": "StatModifier",
+                "stat": "Attack",
+                "value": 6,
+                "modifierType": "add"
+            },
+            {
+                "type": "StatModifier",
+                "stat": "Speed",
+                "value": 2,
+                "modifierType": "add"
+            }
+        ],
+        "equipSlots": ["Weapon"],
+        "isStackable": false,
+        "amount": 1,
+        "upgrades": [],
+        "retainOnUpgrade": false,
+        "requiredLevel": 8,
+        "sellPrice": 200,
+        "name": "Thunder Spear",
+        "description": "A lightning-charged spear that crackles with electrical energy. Fast and deadly.",
+        "damage": {
+            "physical": 26
+        },
+        "id": "ThunderSpear"
+    },
+    "GuardianArmor": {
+        "type": "ItemDefinition",
+        "rarity": "epic",
+        "abilities": [
+            {
+                "type": "Ability",
+                "id": "BlockCounter"
+            }
+        ],
+        "tags": ["equipment"],
+        "statModifiers": [
+            {
+                "type": "StatModifier",
+                "stat": "Defense",
+                "value": 40,
+                "modifierType": "add"
+            },
+            {
+                "type": "StatModifier",
+                "stat": "MaxHp",
+                "value": 30,
+                "modifierType": "add"
+            }
+        ],
+        "equipSlots": ["Chest"],
+        "isStackable": false,
+        "amount": 1,
+        "upgrades": [],
+        "retainOnUpgrade": false,
+        "requiredLevel": 10,
+        "sellPrice": 300,
+        "name": "Guardian Armor",
+        "description": "Legendary armor that counter-attacks when the wearer blocks enemy strikes. Impenetrable defense.",
+        "id": "GuardianArmor"
+    },
+    "DragonScaleHelmet": {
+        "type": "ItemDefinition",
+        "rarity": "epic",
+        "abilities": [
+            {
+                "type": "Ability",
+                "id": "FireDamage"
+            }
+        ],
+        "tags": ["equipment"],
+        "statModifiers": [
+            {
+                "type": "StatModifier",
+                "stat": "Defense",
+                "value": 25,
+                "modifierType": "add"
+            },
+            {
+                "type": "StatModifier",
+                "stat": "Attack",
+                "value": 5,
+                "modifierType": "add"
+            }
+        ],
+        "equipSlots": ["Head"],
+        "isStackable": false,
+        "amount": 1,
+        "upgrades": [],
+        "retainOnUpgrade": false,
+        "requiredLevel": 12,
+        "sellPrice": 400,
+        "name": "Dragon Scale Helmet",
+        "description": "A helmet forged from ancient dragon scales. Burns with the fury of dragons.",
+        "id": "DragonScaleHelmet"
+    },
+    "ShadowCloak": {
+        "type": "ItemDefinition",
+        "rarity": "legendary",
+        "abilities": [
+            {
+                "type": "Ability",
+                "id": "Lifesteal"
+            }
+        ],
+        "tags": ["equipment"],
+        "statModifiers": [
+            {
+                "type": "StatModifier",
+                "stat": "Dodge",
+                "value": 0.15,
+                "modifierType": "add"
+            },
+            {
+                "type": "StatModifier",
+                "stat": "Speed",
+                "value": 5,
+                "modifierType": "add"
+            }
+        ],
+        "equipSlots": ["Chest"],
+        "isStackable": false,
+        "amount": 1,
+        "upgrades": [],
+        "retainOnUpgrade": false,
+        "requiredLevel": 15,
+        "sellPrice": 800,
+        "name": "Shadow Cloak",
+        "description": "A cloak woven from shadows themselves. Grants incredible speed and the ability to drain life from enemies.",
+        "id": "ShadowCloak"
+    },
+    "Excalibur": {
+        "type": "ItemDefinition",
+        "rarity": "legendary",
+        "abilities": [
+            {
+                "type": "Ability",
+                "id": "CritHeal"
+            },
+            {
+                "type": "Ability",
+                "id": "LightningDamage"
+            }
+        ],
+        "tags": ["equipment"],
+        "statModifiers": [
+            {
+                "type": "StatModifier",
+                "stat": "Attack",
+                "value": 15,
+                "modifierType": "add"
+            },
+            {
+                "type": "StatModifier",
+                "stat": "Crit",
+                "value": 0.10,
+                "modifierType": "add"
+            }
+        ],
+        "equipSlots": ["Weapon"],
+        "isStackable": false,
+        "amount": 1,
+        "upgrades": [],
+        "retainOnUpgrade": false,
+        "requiredLevel": 20,
+        "sellPrice": 1500,
+        "name": "Excalibur",
+        "description": "The legendary sword of kings. Crackles with divine lightning and heals the wielder on critical hits.",
+        "damage": {
+            "physical": 60
+        },
+        "id": "Excalibur"
+    }
+}
